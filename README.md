@@ -1,6 +1,6 @@
 # Memory-Augmented Oncology Research Agent
 
-This is a small Python project for the internship assignment on a simplified Memory Intelligence Agent (MIA). It builds an offline oncology research-agent prototype that stores compressed workflow memories from past runs and retrieves them when answering new questions.
+This is a small Python project on a simplified Memory Intelligence Agent (MIA). It builds an offline oncology research-agent prototype that stores compressed workflow memories from past runs and retrieves them for new questions.
 
 The oncology examples are synthetic and used only for controlled evaluation. This project is an engineering demonstration only and not clinical decision support.
 
@@ -8,7 +8,11 @@ The oncology examples are synthetic and used only for controlled evaluation. Thi
 
 The assignment goal is to compare a memory-free research agent with memory-augmented versions. Instead of putting full raw trajectories into the prompt, the system compresses prior runs into short workflow summaries and retrieves those summaries for future planning.
 
-This implementation does not use live web search, external LLM calls, or parametric memory training. It is meant to test the basic memory-agent pipeline end to end.
+This implementation does not use live web search, external LLM calls, or parametric memory training. It is meant to test the memory-agent pipeline end to end.
+
+## Why the prototype is offline
+
+I kept this version offline so it is easy to run and compare. The assignment is mainly about the memory pipeline and the ablation setup, not about tuning prompts for a specific LLM API. A live LLM would add randomness, API keys, cost, and rate limits. For this submission, deterministic components make the baseline, MIA k=1, MIA k=3, and random retrieval results easier to reproduce.
 
 ## Architecture
 
@@ -92,6 +96,10 @@ python -m src.evaluation.run_eval --condition random_k3
 The memory conditions perform better than the baseline. `mia_k1` improves answer completeness and reduces the simulated number of steps. `mia_k3` does best on this small dataset because it usually has more relevant workflow context.
 
 The random retrieval condition stays close to the baseline. That is useful because it shows that adding memory text is not enough by itself; the retrieved summaries need to match the question category.
+
+## Possible production extensions
+
+The same structure could be upgraded with LLM-backed components. The Manager could use an LLM to compress raw trajectories, the Planner could use an LLM to generate plans from retrieved memories, and the Executor could call search tools with citation checks. The TF-IDF memory store could also be replaced with embeddings and a vector database. I kept these out of the submitted version to keep the assignment reproducible.
 
 ## Limitations
 

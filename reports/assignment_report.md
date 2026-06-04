@@ -2,7 +2,7 @@
 
 ## 1. Motivation
 
-The assignment is based on the MIA idea that raw trajectory retrieval can create attention dilution. A full trajectory may contain useful experience, but it also includes repeated searches, intermediate observations, and details that are not useful for the next question. If the whole log is retrieved, the agent has to sort through a lot of noise before it can plan.
+The assignment is based on the MIA idea that raw trajectory retrieval can create attention dilution. A full trajectory may contain useful experience, but it also includes repeated searches, intermediate observations, and details that are not useful for the next question. If the whole log is retrieved, the agent has to sort through that noise before it can plan.
 
 This prototype uses a smaller memory unit: a compressed workflow summary. The summary keeps the parts that seem reusable, such as the successful strategy, useful queries, evidence patterns, and failure modes. The goal is not to build a clinical system, but to test whether structured memory can improve a simple research-agent workflow.
 
@@ -19,7 +19,7 @@ The system has four main pieces:
 | Planner | Creates a category-specific plan using retrieved memories. |
 | Executor | Produces deterministic offline answers for evaluation. |
 
-The data covers five oncology question categories: treatment guidelines, biomarker matching, drug mechanisms, adverse effects, and clinical trial interpretation. The implementation is intentionally offline. It does not use live search, external LLM APIs, clinical databases, or real parametric memory training.
+The data covers five oncology question categories: treatment guidelines, biomarker matching, drug mechanisms, adverse effects, and clinical trial interpretation. The implementation is intentionally offline. It does not use live search, external LLM APIs, clinical databases, or parametric memory training.
 
 ## 3. Memory Compression Design
 
@@ -55,7 +55,7 @@ The metrics are:
 - **Average steps to answer:** mean simulated Executor steps.
 - **Memory hit rate:** whether retrieved memory includes at least one summary from the same category as the question.
 
-This setup is deliberately simple. It is useful for checking whether the components interact correctly and whether relevant memory retrieval changes the outcome.
+This setup is deliberately simple. It checks whether the components interact correctly and whether relevant memory retrieval changes the outcome.
 
 ## 6. Results And Interpretation
 
@@ -78,15 +78,15 @@ Relevant retrieval clearly matters. In this setup, random retrieval sometimes he
 
 The `k=1` setting is concise and already improves over baseline. The `k=3` setting gives broader context and performs best here, although a larger `k` could add noise in a larger or messier memory store.
 
-The project uses non-parametric memory: explicit summaries stored outside the model. This is easy to inspect and update. The full MIA paper also discusses parametric memory, where planning strategies are internalized through training. That approach may be more powerful, but it is outside the scope of this two-week offline prototype.
+The project uses non-parametric memory: explicit summaries stored outside the model. This is easy to inspect and update. The full MIA paper also discusses parametric memory, where planning strategies are internalized through training. That approach is outside the scope of this offline prototype.
 
 ## 8. Limitations And Future Work
 
-The main limitation is that this is a controlled engineering prototype, not a clinical research tool. The data is synthetic, the Executor is deterministic, and the evaluation uses keyword coverage rather than expert review. There is no real document retrieval, no source attribution, no live literature search, and no validated medical reasoning.
+The main limitation is that this is a controlled engineering prototype, not a clinical research tool. The data is synthetic, the Executor is deterministic, and the evaluation uses keyword coverage rather than expert review. There is no real document retrieval, no source attribution, no live literature search, and no validated medical performance.
 
 The Manager's heuristic compression is also limited. A stronger version could compare LLM-based summaries, structured evidence extraction, and human-written workflow memories. Retrieval could also be improved with biomedical embeddings or hybrid search.
 
-Future work could add a larger evaluation set, real source documents, citation tracking, LLM-as-judge scoring, and more realistic executor behavior. A more faithful MIA implementation would also explore how procedural memory could be learned or distilled into the Planner rather than only retrieved in context.
+Future work could add a larger evaluation set, real source documents, citation tracking, LLM-as-judge scoring, and more realistic executor behavior. A more complete MIA implementation could also explore how procedural memory is learned or distilled into the Planner rather than only retrieved in context.
 
 ## 9. Safety Note
 
